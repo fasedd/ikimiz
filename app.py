@@ -79,8 +79,10 @@ def init_db():
         """)
         count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
         if count == 0:
-            pw1 = secrets.token_urlsafe(8)
-            pw2 = secrets.token_urlsafe(8)
+            
+            pw1 = os.environ.get("PW_BEN", "3131")
+            pw2 = os.environ.get("PW_ARKADAS", "3169")
+
             default_settings = json.dumps({
                 "show_online": True,
                 "show_read": True,
