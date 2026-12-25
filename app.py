@@ -2600,7 +2600,7 @@ def on_delete(data):
         conn.commit()
         updated = conn.execute("SELECT * FROM messages WHERE id = ?", (mid,)).fetchone()
     socketio.emit("message_updated", msg_to_dict(updated))
-
+init_db()
 if __name__ == "__main__":
-    init_db()
+    
     socketio.run(app, host="127.0.0.1", port=7860, debug=False, allow_unsafe_werkzeug=True)
